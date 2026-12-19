@@ -18,7 +18,7 @@ The core package needs Python 3.10 or later, numpy, and scipy. The tutorial also
 pip install "paleos-interior[examples] @ git+https://github.com/maraattia/PALEOSInterior.git"
 ```
 
-The PALEOS iron and MgSiO₃ tables of release 1.3.0 (Zenodo, doi:10.5281/zenodo.22776069, about 125 MB) are downloaded on first use, checked against their md5 sums, and cached in `~/.cache/paleos_interior/1.3.0` (or under `$XDG_CACHE_HOME`). Set `PALEOS_INTERIOR_CACHE` to use another folder, or pass `table_dir` to read the two files from a folder of your own.
+The PALEOS iron and MgSiO₃ tables of release 2.0.0 (Zenodo, doi:10.5281/zenodo.24929219, about 175 MB) are downloaded on first use, checked against their md5 sums, and cached in `~/.cache/paleos_interior/2.0.0` (or under `$XDG_CACHE_HOME`). Set `PALEOS_INTERIOR_CACHE` to use another folder, or pass `table_dir` to read the two files from a folder of your own.
 
 ## Quick start
 
@@ -57,7 +57,7 @@ Mass and radius take a single value, a `(value, sigma)` pair, or `(value, sigma_
 
 `T_pot` is a required `(min, max)` pair. The plausible range of the mantle potential temperature depends on the planet's age, irradiation, and tidal heating, so the package sets no default. The compatible line is solved at `n_line` (default 12) evenly spaced values across it. A hotter mantle is less dense, so at fixed mass and radius $\mathrm{CMF}$ rises with $T_\mathrm{pot}$ , and the range chosen sets the range of $\mathrm{CMF}$ reported.
 
-$T_\mathrm{pot}$ must lie between 300 K and $10^{5}$ K, the temperature range of the tables. The PALEOS MgSiO₃ table has no data at low pressure above about 4800 K, and an adiabat that enters that region raises `OutsideTablesError`, a subclass of `NoSolutionError`. For planets of a few Earth masses this caps $T_\mathrm{pot}$ near 4750 K. `compatible_line` keeps the values of $T_\mathrm{pot}$ that can be solved and lists the others as rejected.
+$T_\mathrm{pot}$ must lie between 100 K and $10^{5}$ K, the temperature range of the tables. The PALEOS MgSiO₃ table has no data at low pressure above about 5250 K, and an adiabat that enters that region raises `OutsideTablesError`, a subclass of `NoSolutionError`. For planets of a few Earth masses this caps $T_\mathrm{pot}$ near 5240 K. `compatible_line` keeps the values of $T_\mathrm{pot}$ that can be solved and lists the others as rejected.
 
 ### Under an envelope
 
@@ -135,7 +135,7 @@ The viscosity $\eta$ depends on the grain size `grain_size` (m, default 1 mm) th
 - Liquid iron: the free-volume model of Li et al. (2021).
 - Liquid MgSiO₃: a Vogel-Fulcher-Tammann law with pressure-dependent terms, fitted to the ab initio molecular dynamics viscosities of Luo and Deng (2025) and Luo et al. (2021) from 2200 to 14000 K (rms 0.096 dex).
 
-Far below the melting temperature, the Arrhenius laws of the solids give viscosities of $10^{30}$ Pa s and more. On tidal time scales such layers respond elastically: a layer with $\eta = 10^{25}$ Pa s and $\mu = 10^{11}$ Pa already has a Maxwell time $\eta / \mu = 10^{14}$ s, about 3 Myr.
+Far below the melting temperature, the Arrhenius laws of the solids give viscosities of $10^{30}$ Pa s and more. On tidal time scales such layers respond elastically: a layer with $\eta = 10^{25}$ Pa s and $\mu = 10^{11}$ Pa already has a Maxwell time $\eta / \mu = 10^{14}$ s, about 3 Myr. Near $T_\mathrm{pot}$ = 100 K some of these values exceed the floating-point range and come out as infinite.
 
 ## Scope
 
@@ -146,14 +146,14 @@ Far below the melting temperature, the Arrhenius laws of the solids give viscosi
 
 ## Citing
 
-Please cite the PALEOS paper, Attia, M., Lichtenberg, T., Jungová, E., & Sastre, M. 2026, A&A, 713, A225, doi:10.1051/0004-6361/202660790, and this software. `CITATION.cff` holds both, and GitHub shows them under "Cite this repository". The tables are archived on Zenodo, doi:10.5281/zenodo.22776069.
+Please cite the PALEOS paper, Attia, M., Lichtenberg, T., Jungová, E., & Sastre, M. 2026, A&A, 713, A225, doi:10.1051/0004-6361/202660790, and this software. `CITATION.cff` holds both, and GitHub shows them under "Cite this repository". The tables are archived on Zenodo, doi:10.5281/zenodo.24929219.
 
 The Kepler-80 masses and radii in the tutorial and quick start are from MacDonald, M. G., Shakespeare, C. J., & Ragozzine, D. 2021, AJ, 162, 114, doi:10.3847/1538-3881/ac12d5.
 
 ## Related
 
 - PALEOS library: https://github.com/maraattia/PALEOS
-- PALEOS lookup tables, all releases: https://doi.org/10.5281/zenodo.19000315 (this package uses release 1.3.0, doi:10.5281/zenodo.22776069)
+- PALEOS lookup tables, all releases: https://doi.org/10.5281/zenodo.19000315 (this package uses release 2.0.0, doi:10.5281/zenodo.24929219)
 
 ## License
 

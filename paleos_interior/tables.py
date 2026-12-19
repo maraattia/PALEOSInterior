@@ -31,12 +31,12 @@ from .constants import MELT_BLEND
 from .rheology import melting_temperature
 
 RELEASE = {
-    'version': '1.3.0',
-    'doi': '10.5281/zenodo.22776069',
-    'url': 'https://zenodo.org/api/records/22776069/files/{name}/content',
+    'version': '2.0.0',
+    'doi': '10.5281/zenodo.24929219',
+    'url': 'https://zenodo.org/api/records/24929219/files/{name}/content',
     'files': {
-        'iron': ('paleos_iron_eos_table_pt.dat', '259a2267dcf58af3b2c4dd389105b597'),
-        'mgsio3': ('paleos_mgsio3_eos_table_pt.dat', '1f75d518bf192e66b94ec0bda190ada7'),
+        'iron': ('paleos_iron_eos_table_pt.dat', '9db5825c37ed873d13940b1d58863afa'),
+        'mgsio3': ('paleos_mgsio3_eos_table_pt.dat', 'ad42e3550974fb173861a02402b12b41'),
     },
 }
 
