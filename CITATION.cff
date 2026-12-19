@@ -12,7 +12,7 @@ authors:
   - family-names: Attia
     given-names: Mara
     orcid: "https://orcid.org/0000-0002-7971-7439"
-version: 1.0.0
+version: 1.1.0
 license: BSD-3-Clause
 repository-code: "https://github.com/maraattia/PALEOSInterior"
 keywords:
